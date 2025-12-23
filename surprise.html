@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Surprise Memories</title>
+
+    <style>
+        body {
+            text-align: center;
+            font-family: Arial;
+            background-color: #ffe6f2;
+            overflow-x: hidden;
+        }
+
+        /* Falling hearts */
+        .heart {
+            position: fixed;
+            top: -10px;
+            color: #ff5fa2;
+            font-size: 18px;
+            animation: fall linear infinite;
+            z-index: 999;
+            pointer-events: none;
+        }
+
+        @keyframes fall {
+            0% {
+                transform: translateY(0);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(100vh);
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>Best Memories</h1>
+
+    <p>There were too many good moments can't fit em all but here are some-</p>
+
+    <br>
+
+    <!-- Memories screenshots -->
+    <img src="images/memory1.jpg" width="300"><br><br>
+    <img src="images/memory2.jpg" width="300"><br><br>
+    <img src="images/memory3.jpg" width="300"><br><br>
+    <img src="images/memory5.jpg" width="300"><br><br>
+    <img src="images/memory6.jpg" width="300"><br><br>
+    <img src="images/memory7.jpg" width="300"><br><br>
+    <img src="images/memory8.jpg" width="300"><br><br>
+    <img src="images/memory9.jpg" width="300"><br><br>
+    <img src="images/memory10.jpg" width="300"><br><br>
+    <img src="images/memory11.jpg" width="300"><br><br>
+    <img src="images/memory12.jpg" width="300"><br><br>
+    <img src="images/memory13.jpg" width="300"><br><br>
+    <img src="images/memory14.jpg" width="300"><br><br>
+
+    <h2>Our First Matching PFPs</h2>
+    <br>
+
+    <img src="images/memory15.jpg" width="300"><br><br>
+    <img src="images/memory16.jpg" width="300"><br><br>
+
+    <a href="index.html" style="font-size:18px; color:#ff3399;">⬅ Go back</a>
+
+  <!-- Audio file -->
+<audio id="music" loop>
+    <source src="audio/247365.mp3" type="audio/mpeg">
+</audio>
+
+<!-- Script to start music on first click -->
+<script>
+    const music = document.getElementById("music");
+
+    function startMusic() {
+        music.play();
+        document.body.removeEventListener("click", startMusic);
+    }
+
+    // Start music after opening the page
+    document.body.addEventListener("click", startMusic);
+</script>
+
+    <!-- Falling hearts script -->
+    <script>
+        function createHeart() {
+            const heart = document.createElement("div");
+            heart.className = "heart";
+            heart.innerHTML = "🩷";
+            heart.style.left = Math.random() * 100 + "vw";
+            heart.style.animationDuration = (4 + Math.random() * 4) + "s";
+            heart.style.fontSize = (14 + Math.random() * 10) + "px";
+
+            document.body.appendChild(heart);
+
+            setTimeout(() => {
+                heart.remove();
+            }, 8000);
+        }
+
+        setInterval(createHeart, 400);
+    </script>
+
+</body>
+</html
